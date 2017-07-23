@@ -5,7 +5,7 @@ These docs describe the connectors to read and write [Pravega](http://pravega.io
 Build end-to-end stream processing pipelines that use Pravega as the stream storage and message bus, and Apache Flink for computation over the streams.
 
 ## Table of Contents
-  - Adding the connectors to your project
+  - [[Creating a streaming project with Flink and Pravega|Creating-a-Streaming-Project-with-Flink-and-Pravega]]
   - [[Building the connectors from source|Building-the-Connectors-from-Source]]
   - The Flink Pravega Reader
   - The Flink Pravega Writer
