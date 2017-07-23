@@ -1,5 +1,3 @@
-# Building the Connectors from Source
-
 Building the connectors from source is only necessary when you want to use the latest (not yet released) version of the Pravega Flink connectors.
 
 *Note: There has not been a release of Pravega deployed to Maven Central, so currently all users have to build the connector from source.*
