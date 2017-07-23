@@ -6,7 +6,7 @@ Build end-to-end stream processing pipelines that use Pravega as the stream stor
 
 ## Table of Contents
   - Adding the connectors to your project
-  - Building the connectors from source
+  - [[Building the connectors from source|Building-the-Connectors-from-Source]]
   - The Flink Pravega Reader
   - The Flink Pravega Writer
 
