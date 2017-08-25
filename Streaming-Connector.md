@@ -22,9 +22,12 @@ The reader supports the following parameters:
 ### Parallelism
 The data source supports parallelization.  Use the `setParallelism` method to configure the number of parallel instances to execute.  The parallel instances consume the stream in a coordinated manner, each consuming one or more stream segments.
 
-Note: Coordination is achieved with the use of a Pravega [State Synchronizer](http://pravega.io/docs/pravega-concepts/#state-synchronizers).  The synchronizer creates a backing stream that may be manually deleted after the job finishes.
+_Note: Coordination is achieved with the use of a [Pravega State Synchronizer](http://pravega.io/docs/pravega-concepts/#state-synchronizers).  The synchronizer creates a backing stream that may be manually deleted after the job finishes._
 
+### Checkpointing
+The reader is compatible with Flink checkpoints and savepoints. The reader automatically recovers from failure by rewinding to the checkpointed position in the stream.
 
+A savepoint is self-contained; it contains all information needed to resume from the correct position.
 
 ### Timestamp Extraction / Watermark Emission
 Pravega is not event time-aware and does not store per-event timestamps or watermarks.
@@ -34,7 +37,9 @@ an `AssignerWithPeriodicWatermarks` or `AssignerWithPunctuatedWatermarks` on the
 Each parallel instance of the source processes one or more stream segments in parallel. Each watermark generator instance will receive events multiplexed from numerous segments.   _See [issue #41](https://github.com/pravega/flink-connectors/issues/41) for proposed enhancements to watermark generation._
 
 ### Historical Stream Processing
-Historical processing refers to processing stream data from a specific start time rather than from the stream's tail.  Due to complexities in watermark progression, historical processing using event time semantics is not supported in the current release.
+Historical processing refers to processing stream data from a specific start time rather than from the stream's tail.  
+
+_Note: Due to complexities in watermark progression, historical processing using event time semantics is not supported in the current release._
 
 ## Data Sink (Writer)
 
