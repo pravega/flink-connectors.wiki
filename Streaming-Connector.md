@@ -4,17 +4,27 @@ for use within a Flink DataStream program.
 ## Data Source (Reader)
 A Pravega stream may be used as a data source within a Flink program using an instance of `io.pravega.connectors.flink.FlinkPravegaReader`.
 
+Use the [`StreamExecutionEnvironment::addSource`](https://ci.apache.org/projects/flink/flink-docs-release-1.3/api/java/org/apache/flink/streaming/api/environment/StreamExecutionEnvironment.html#addSource-org.apache.flink.streaming.api.functions.source.SourceFunction-) method
+to add an instance of the reader to the dataflow program.
+
 ### Parameters
 The reader supports the following parameters:
 
 | Parameter  | Description |
 | ------------- | ------------- |
-| `controllerURI`  | The pravega controller endpoint address, e.g `tcp://localhost:9090` |
-| `scope`  | XYZ  | The stream scope name. |
+| `controllerURI` | The pravega controller endpoint address, e.g `tcp://localhost:9090` |
+| `scope` | The stream scope name. |
 | `streamNames` | The list of stream names to read events from. |
+| `startTime` | The start time from when to read events from. Use `0` to read all stream events from the beginning. |
+| `deserializationSchema` | The implementation with which to deserialize each stream event. |
+| `readerName` | Advanced: unique identifier for data source state in the Flink state backend. |
 
 ### Parallelism
-The data source supports parallelization.  Use the `setParallelism` method to configure the number of parallel instances to execute.  The parallel instances consume the stream in a coordinated manner, each consuming one or more stream segments. 
+The data source supports parallelization.  Use the `setParallelism` method to configure the number of parallel instances to execute.  The parallel instances consume the stream in a coordinated manner, each consuming one or more stream segments.
+
+Note: Coordination is achieved with the use of a Pravega [State Synchronizer](http://pravega.io/docs/pravega-concepts/#state-synchronizers).  The synchronizer creates a backing stream that may be manually deleted after the job finishes.
+
+
 
 ### Timestamp Extraction / Watermark Emission
 Pravega is not event time-aware and does not store per-event timestamps or watermarks.
@@ -59,3 +69,18 @@ DataStream<MyEvent> stream = env.addSource(reader);
 ```  
 
 Note that the Pravega serializer must implement `java.io.Serializable` to be usable in a Flink program.
+
+## Utilities
+### Stream ID
+A Pravega stream is identified by a combination of scope name and stream name.  For convenience,
+the connector library defines a standard encoding scheme of the form: `[scope]/[stream]`.  The
+`io.pravega.connectors.flink.util.StreamId` class is provided to simplify working with qualified stream names.
+
+Use `StreamId.fromSpec` to parse and `StreamId.toString` to format qualified stream names.
+
+### FlinkPravegaParams
+Use `io.pravega.connectors.flink.util.FlinkPravegaParams` as a convenience class for:
+- working with Pravega-related job parameters
+- creating Pravega streams
+- constructing instances of `FlinkPravegaReader` and `FlinkPravegaWriter`
+
