@@ -1,7 +1,30 @@
 The Flink connector library for Pravega provides a data source and data sink
-for use in the Flink DataStream program.
+for use within a Flink DataStream program.
 
 ## Data Source (Reader)
+A Pravega stream may be used as a data source within a Flink program using an instance of `io.pravega.connectors.flink.FlinkPravegaReader`.
+
+### Parameters
+The reader supports the following parameters:
+
+| Parameter  | Description |
+| ------------- | ------------- |
+| `controllerURI`  | The pravega controller endpoint address, e.g `tcp://localhost:9090` |
+| `scope`  | XYZ  | The stream scope name. |
+| `streamNames` | The list of stream names to read events from. |
+
+### Parallelism
+The data source supports parallelization.  Use the `setParallelism` method to configure the number of parallel instances to execute.  The parallel instances consume the stream in a coordinated manner, each consuming one or more stream segments. 
+
+### Timestamp Extraction / Watermark Emission
+Pravega is not event time-aware and does not store per-event timestamps or watermarks.
+Nonetheless it is possible to use event time semantics via an application-specific timestamp assigner & watermark generator as described in [Flink documentation](https://ci.apache.org/projects/flink/flink-docs-release-1.3/dev/event_timestamps_watermarks.html#timestamp-assigners--watermark-generators).  Specify
+an `AssignerWithPeriodicWatermarks` or `AssignerWithPunctuatedWatermarks` on the `DataStream` as normal.
+
+Each parallel instance of the source processes one or more stream segments in parallel. Each watermark generator instance will receive events multiplexed from numerous segments.   _See [issue #41](https://github.com/pravega/flink-connectors/issues/41) for proposed enhancements to watermark generation._
+
+### Historical Stream Processing
+Historical processing refers to processing stream data from a specific start time rather than from the stream's tail.  Due to complexities in watermark progression, historical processing using event time semantics is not supported in the current release.
 
 ## Data Sink (Writer)
 
@@ -34,3 +57,5 @@ DeserializationSchema<MyEvent> adapter = new PravegaDeserializationSchema<>(
 FlinkPravegaReader<MyEvent> reader = new FlinkPravegaReader<>(..., adapter);
 DataStream<MyEvent> stream = env.addSource(reader);
 ```  
+
+Note that the Pravega serializer must implement `java.io.Serializable` to be usable in a Flink program.
