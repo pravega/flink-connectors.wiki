@@ -74,7 +74,7 @@ an `AssignerWithPeriodicWatermarks` or `AssignerWithPunctuatedWatermarks` on the
 Each parallel instance of the source processes one or more stream segments in parallel. Each watermark generator instance will receive events multiplexed from numerous segments.   _See [issue #41](https://github.com/pravega/flink-connectors/issues/41) for proposed enhancements to watermark generation._
 
 ### Historical Stream Processing
-Historical processing refers to processing stream data from a specific start time rather than from the stream's tail.  
+Historical processing refers to processing stream data from a specific start time rather than from the stream's tail.  Use the `startTime` parameter to specify a desired start time. 
 
 _Note: Due to complexities in watermark progression, historical processing using event time semantics is not supported in the current release._
 
