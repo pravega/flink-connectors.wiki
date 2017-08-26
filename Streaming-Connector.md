@@ -1,5 +1,5 @@
 The Flink connector library for Pravega provides a data source and data sink
-for use within a Flink DataStream program.
+for use within a Flink DataStream program.   See the below sections for details.
 
 ## Data Source (Reader)
 A Pravega stream may be used as a data source within a Flink program using an instance of `io.pravega.connectors.flink.FlinkPravegaReader`.
