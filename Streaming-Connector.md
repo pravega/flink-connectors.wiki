@@ -40,7 +40,8 @@ FlinkPravegaReader<EventType> pravegaSource = new FlinkPravegaReader<>(
         listOfStreams,
         startTime,
         deserializer);
-DataStreamSource<EventType> dataStream = env.addSource(pravegaSource).setParallelism(2);
+DataStreamSource<EventType> dataStream = env.addSource(pravegaSource)
+                                            .setParallelism(2);
 ...
 ```
 
@@ -75,8 +76,6 @@ Each parallel instance of the source processes one or more stream segments in pa
 
 ### Historical Stream Processing
 Historical processing refers to processing stream data from a specific start time rather than from the stream's tail.  Use the `startTime` parameter to specify a desired start time. 
-
-_Note: Due to complexities in watermark progression, historical processing using event time semantics is not supported in the current release._
 
 ## Data Sink (Writer)
 A Pravega stream may be used as a data sink within a Flink program using an instance of `io.pravega.connectors.flink.FlinkPravegaWriter` or `io.pravega.connectors.flink.FlinkExactlyOncePravegaWriter`.  See the [Writer Modes](#writer-modes) section for guidance on which class to use.
