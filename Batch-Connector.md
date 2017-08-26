@@ -1,0 +1,1 @@
+_The batch connector is not yet available; see [issue #42](https://github.com/pravega/flink-connectors/issues/42)._
