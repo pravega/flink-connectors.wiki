@@ -1,0 +1,1 @@
+_The table connector is not yet available; see [issue #32](https://github.com/pravega/flink-connectors/issues/32)._
