@@ -8,7 +8,7 @@ See the **Table of Contents** (right sidebar) for more documentation.
 
 ## System Requirements
 
-Java 8 or greater is required.
+**Java 8** or greater is required.
 
 The connectors currently require Apache Flink version **1.3** or newer.
 The latest release of these connectors are linked against Flink release *1.3.1*, which should be compatible with all Flink *1.3.x* versions.
