@@ -1,6 +1,7 @@
 
 **Getting Started**
 * [[Project Setup]]
+* [[Examples]]
 
 **Using**
 
