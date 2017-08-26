@@ -32,15 +32,15 @@ Here's an example:
 DeserializationSchema<EventType> deserializer = ...
 
 // Set startTime to 0 to read from the beginning of the stream
+long startTime = 0;
+
 FlinkPravegaReader<EventType> pravegaSource = new FlinkPravegaReader<>(
         "tcp://localhost:9090",
         scopeName,
         listOfStreams,
         startTime,
         deserializer);
-DataStreamSource<EventType> dataStream = env.addSource(pravegaSource)
-                                         .setParallelism(2)
-                                         .enableCheckpointing(1000);
+DataStreamSource<EventType> dataStream = env.addSource(pravegaSource).setParallelism(2);
 ...
 ```
 
