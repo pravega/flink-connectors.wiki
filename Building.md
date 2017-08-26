@@ -4,23 +4,23 @@ Building the connectors from source is only necessary when you want to use or co
 
 ## Build and install Pravega
 
-To build and install the latest version of the Flink connector for Pravega libraries, you need to build the latest version of the main Pravega project as well.
+To build and install the latest version of the Flink connector for Pravega libraries, you need to build the latest version of the main Pravega project as well.  This step installs Pravega libraries into your local Maven repository.  See Pravega documentation for more information on how to start a standalone server.
 
 ```
 $ git clone https://github.com/pravega/pravega.git
 $./gradlew install
 ```
 
-## Build and install the Flink Connectors
+## Build and install the Flink Connector library
 
-To build and install the latest version of the Flink connector for Pravega libraries, you need to build the latest version of the main Pravega project as well.
+Build and install the latest version of the Pravega Flink Connector library into your local Maven repository.
 
 ```
 $ git clone https://github.com/pravega/flink-connectors.git
 $ ./gradlew clean install
 ```
 
-The resulting jar file will be called `pravega-connectors-flink_2.11-<version>.jar`,
+The resulting jar file will be called `pravega-connectors-flink_2.11-<version>.jar`.
 
 ### Building against a custom Flink version
 
@@ -37,4 +37,4 @@ If you use Scala code in the same application where you use the Apache Flink or 
 By default, the dependencies point to Flink for Scala **2.11**.
 To depend on released Flink artifacts for a different Scala version, you need to edit the `build.gradle` file and change all entries for the Flink dependencies to have a different Scala version suffix. For example, `flink-streaming-java_2.11` would be replaced by `flink-streaming-java_2.10` for Scala 2.10.
 
-In order to build a new version of Flink for a different Scala version, please refer to the [Flink documentation](https://ci.apache.org/projects/flink/flink-docs-release-1.3/setup/building.html#scala-versions) (the link refers to Flink 1.3)
+In order to build a new version of Flink for a different Scala version, please refer to the [Flink documentation](https://ci.apache.org/projects/flink/flink-docs-release-1.3/setup/building.html#scala-versions) (the link refers to Flink 1.3).
