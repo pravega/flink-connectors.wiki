@@ -4,7 +4,6 @@
 
 **Using**
 
-* [[Concepts]]
 * [[Streaming Connector]]
 * [[Batch Connector]]
 * [[Table Connector]]
