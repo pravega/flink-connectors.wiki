@@ -132,7 +132,7 @@ To establish the routing key for each event, provide an implementation of `io.pr
 
 ### Writer Modes
 Writer modes relate to guarantees about the persistence of events emitted by the sink to a Pravega stream.  The writer supports three writer modes:
-1. **Best effort** - Any write failures will be ignored hence there could be data loss.
+1. **Best-effort** - Any write failures will be ignored hence there could be data loss.
 2. **At-least-once** - All events are persisted in Pravega.  Duplicate events
 are possible, due to retries or in case of failure and subsequent recovery.
 3. **Exactly-once** - All events are persisted in Pravega using a transactional approach integrated with the Flink checkpointing feature.
