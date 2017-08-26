@@ -11,6 +11,4 @@
 **Development**
 
 * [[Building]]
-* [[Testing]]
-* [[Releasing]]
 * [[Contributing]]
