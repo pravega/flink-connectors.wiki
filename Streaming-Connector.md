@@ -10,14 +10,14 @@ to add an instance of the reader to the dataflow program.
 ### Parameters
 The reader supports the following parameters:
 
-| Parameter  | Description |
-| ------------- | ------------- |
-| `controllerURI` | The pravega controller endpoint address, e.g `tcp://localhost:9090` |
-| `scope` | The stream scope name. |
-| `streamNames` | The list of stream names to read events from. |
-| `startTime` | The start time from when to read events from. Use `0` to read all stream events from the beginning. |
+| Parameter               | Description |
+| ----------------------- | ------------- |
+| `controllerURI`         | The pravega controller endpoint address, e.g `tcp://localhost:9090` |
+| `scope`                 | The source stream(s) scope name. |
+| `streamNames`           | The list of stream names to read events from. |
+| `startTime`             | The start time from when to read events from. Use `0` to read all stream events from the beginning. |
 | `deserializationSchema` | The implementation with which to deserialize each stream event. |
-| `readerName` | Advanced: unique identifier for data source state in the Flink state backend. |
+| `readerName`            | Advanced: unique identifier for data source state in the Flink state backend. |
 
 ### Parallelism
 The data source supports parallelization.  Use the `setParallelism` method to configure the number of parallel instances to execute.  The parallel instances consume the stream in a coordinated manner, each consuming one or more stream segments.
@@ -42,6 +42,48 @@ Historical processing refers to processing stream data from a specific start tim
 _Note: Due to complexities in watermark progression, historical processing using event time semantics is not supported in the current release._
 
 ## Data Sink (Writer)
+A Pravega stream may be used as a data sink within a Flink program using an instance of `io.pravega.connectors.flink.FlinkPravegaWriter` (for at-least or `io.pravega.connectors.flink. FlinkExactlyOncePravegaWriter`.  See the Writer Modes section for guidance on which class to use.
+
+Use the [`DataStream::addSink`](https://ci.apache.org/projects/flink/flink-docs-release-1.3/api/java/org/apache/flink/streaming/api/datastream/DataStream.html#addSink-org.apache.flink.streaming.api.functions.sink.SinkFunction-) method
+to add an instance of the writer to the dataflow program.
+
+### Parameters
+The writer supports the following parameters:
+
+| Parameter             | Description |
+| --------------------- | ------------- |
+| `controllerURI`       | The pravega controller endpoint address, e.g `tcp://localhost:9090` |
+| `scope`               | The destination stream's scope name. |
+| `streamName`          | The destination stream name. |
+| `serializationSchema` | The implementation with which to serialize each stream event. |
+| `router`              | The implementation with which to extract the routing key from each stream event. |
+
+The exactly-once writer supports the following additional parameters: 
+
+| Parameter              | Description |
+| ---------------------- | ------------- |
+| `txnTimeoutMillis`     | The amount of time (in milliseconds) after which the transaction will be aborted.  Default: 2 hours |
+| `txnMaxTimeMillis`     | The amount of time (in milliseconds) allowed between lease renewals.  Default: 2 hours |
+| `txnGracePeriodMillis` | The amount of time (in milliseconds) the transaction may remain active after a scale operation has been initiated on the underlying stream.  Default: 10 minutes|
+
+### Parallelism
+The data sink supports parallelization.  Use the `setParallelism` method to configure the number of parallel instances to execute.
+
+### Event Routing
+Every event written to a Pravega stream has an associated routing key.  The routing key is the basis for event ordering.  See the [Pravega documentation](http://pravega.io/docs/pravega-concepts/#events) for details.
+
+To establish the routing key for each event, provide an implementation of `io.pravega.connectors.flink. PravegaEventRouter` when constructing the writer.
+
+### Writer Modes
+Writer modes relate to guarantees about the persistence of events emitted by the sink to a Pravega stream.  The writer supports three writer modes:
+1. **Best effort** - Any write failures will be ignored hence there could be data loss.
+2. **At-least-once** - All events are persisted in Pravega.  Duplicate events
+are possible, due to retries or in case of failure and subsequent recovery.
+3. **Exactly-once** - All events are persisted in Pravega using a transactional approach integrated with the Flink checkpointing feature.
+
+In the current release, modes (1) and (2) are implemented with `FlinkPravegaWriter`, and mode (3) is implemented with `FlinkExactlyOncePravegaWriter`.
+
+See the [Pravega documentation](http://pravega.io/docs/pravega-concepts/#transactions) for details on transactional behavior.
 
 ## Serialization
 ### Flink Serializers
@@ -81,7 +123,7 @@ A Pravega stream is identified by a combination of scope name and stream name.  
 the connector library defines a standard encoding scheme of the form: `[scope]/[stream]`.  The
 `io.pravega.connectors.flink.util.StreamId` class is provided to simplify working with qualified stream names.
 
-Use `StreamId.fromSpec` to parse and `StreamId.toString` to format qualified stream names.
+Use `StreamId::fromSpec` to parse and `StreamId::toString` to format qualified stream names.
 
 ### FlinkPravegaParams
 Use `io.pravega.connectors.flink.util.FlinkPravegaParams` as a convenience class for:
