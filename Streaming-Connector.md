@@ -26,6 +26,24 @@ A Pravega stream may be used as a data source within a Flink program using an in
 Use the [`StreamExecutionEnvironment::addSource`](https://ci.apache.org/projects/flink/flink-docs-release-1.3/api/java/org/apache/flink/streaming/api/environment/StreamExecutionEnvironment.html#addSource-org.apache.flink.streaming.api.functions.source.SourceFunction-) method
 to add an instance of the reader to the dataflow program.
 
+Here's an example:
+```
+// Define the event deserializer 
+DeserializationSchema<EventType> deserializer = ...
+
+// Set startTime to 0 to read from the beginning of the stream
+FlinkPravegaReader<EventType> pravegaSource = new FlinkPravegaReader<>(
+        "tcp://localhost:9090",
+        scopeName,
+        listOfStreams,
+        startTime,
+        deserializer);
+DataStreamSource<EventType> dataStream = env.addSource(pravegaSource)
+                                         .setParallelism(2)
+                                         .enableCheckpointing(1000);
+...
+```
+
 ### Parameters
 The reader supports the following parameters:
 
@@ -65,6 +83,25 @@ A Pravega stream may be used as a data sink within a Flink program using an inst
 
 Use the [`DataStream::addSink`](https://ci.apache.org/projects/flink/flink-docs-release-1.3/api/java/org/apache/flink/streaming/api/datastream/DataStream.html#addSink-org.apache.flink.streaming.api.functions.sink.SinkFunction-) method
 to add an instance of the writer to the dataflow program.
+
+Here's an example:
+```
+DataStreamSource<EventType> dataStream = ...
+...
+// Define the event serializer
+SerializationSchema<EventType> serializer = ...
+
+// Define the event router for selecting the key with which to route each event to Pravega.
+PravegaEventRouter router = ...
+
+FlinkPravegaWriter<EventType> pravegaSink = new FlinkPravegaWriter<>(
+        "tcp://localhost:9090", 
+        scopeName, 
+        streamName, 
+        serializer, 
+        router)
+dataStream.addSink(pravegaSink);
+```
 
 ### Parameters
 The writer supports the following parameters:
