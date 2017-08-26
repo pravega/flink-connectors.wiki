@@ -2,23 +2,23 @@ The Flink connector library for Pravega provides a data source and data sink
 for use within a Flink DataStream program.   See the below sections for details.
 
 ## Table of Contents
-- Data Source (Reader)
-  - Parameters
-  - Parallelism
-  - Checkpointing
-  - Timestamp Extraction / Watermark Emission
-  - Historical Stream Processing
-- Data Sink (Writer)
-  - Parameters
-  - Parallelism
-  - Event Routing
-  - Writer Modes
-- Serialization
-  - Flink Serializers
-  - Interoperability with Other Applications
-- Utilities
-  - Stream ID
-  - FlinkPravegaParams
+- [Data Source (Reader)](#data-source-reader)
+  - [Parameters](#parameters)
+  - [Parallelism](#parallelism)
+  - [Checkpointing](#checkpointing)
+  - [Timestamp Extraction / Watermark Emission](#timestamp-extraction--watermark-emission)
+  - [Historical Stream Processing](#historical-stream-processing)
+- [Data Sink (Writer)](#data-sink-writer)
+  - [Parameters](#parameters-1)
+  - [Parallelism](#parallelism-1)
+  - [Event Routing](#event-routing)
+  - [Writer Modes](#writer-modes)
+- [Serialization](#serialization)
+  - [Flink Serializers](#flink-serializers)
+  - [Interoperability with Other Applications](#interoperability-with-other-applications)
+- [Utilities](#utilities)
+  - [Stream ID](#stream-id)
+  - [FlinkPravegaParams](#flinkpravegaparams)
 
 ## Data Source (Reader)
 A Pravega stream may be used as a data source within a Flink program using an instance of `io.pravega.connectors.flink.FlinkPravegaReader`.
