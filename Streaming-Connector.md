@@ -27,7 +27,7 @@ Use the [`StreamExecutionEnvironment::addSource`](https://ci.apache.org/projects
 to add an instance of the reader to the dataflow program.
 
 Here's an example:
-```
+```java
 // Define the event deserializer 
 DeserializationSchema<EventType> deserializer = ...
 
@@ -85,14 +85,14 @@ Use the [`DataStream::addSink`](https://ci.apache.org/projects/flink/flink-docs-
 to add an instance of the writer to the dataflow program.
 
 Here's an example:
-```
+```java
 DataStreamSource<EventType> dataStream = ...
 ...
 // Define the event serializer
 SerializationSchema<EventType> serializer = ...
 
 // Define the event router for selecting the key with which to route each event to Pravega.
-PravegaEventRouter router = ...
+PravegaEventRouter<EventType> router = ...
 
 FlinkPravegaWriter<EventType> pravegaSink = new FlinkPravegaWriter<>(
         "tcp://localhost:9090", 
