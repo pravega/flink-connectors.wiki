@@ -79,7 +79,7 @@ Historical processing refers to processing stream data from a specific start tim
 _Note: Due to complexities in watermark progression, historical processing using event time semantics is not supported in the current release._
 
 ## Data Sink (Writer)
-A Pravega stream may be used as a data sink within a Flink program using an instance of `io.pravega.connectors.flink.FlinkPravegaWriter` (for at-least or `io.pravega.connectors.flink. FlinkExactlyOncePravegaWriter`.  See the [Writer Modes](#writer-modes) section for guidance on which class to use.
+A Pravega stream may be used as a data sink within a Flink program using an instance of `io.pravega.connectors.flink.FlinkPravegaWriter` (for at-least or `io.pravega.connectors.flink.FlinkExactlyOncePravegaWriter`.  See the [Writer Modes](#writer-modes) section for guidance on which class to use.
 
 Use the [`DataStream::addSink`](https://ci.apache.org/projects/flink/flink-docs-release-1.3/api/java/org/apache/flink/streaming/api/datastream/DataStream.html#addSink-org.apache.flink.streaming.api.functions.sink.SinkFunction-) method
 to add an instance of the writer to the dataflow program.
