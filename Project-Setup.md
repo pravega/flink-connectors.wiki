@@ -1,4 +1,4 @@
-*Note: Because there has not been a release of Pravega deployed to Maven Central, yet, you currently first need to [[build the connectors from source|Building-the-Connectors-from-Source]] before you can use them in a project.*
+*Note: Because there has not been a release of Pravega deployed to Maven Central, yet, you currently first need to [[build the connectors from source|Building]] before you can use them in a project.*
 
 
 ## Creating a Flink stream processing project
