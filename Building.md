@@ -38,3 +38,8 @@ By default, the dependencies point to Flink for Scala **2.11**.
 To depend on released Flink artifacts for a different Scala version, you need to edit the `build.gradle` file and change all entries for the Flink dependencies to have a different Scala version suffix. For example, `flink-streaming-java_2.11` would be replaced by `flink-streaming-java_2.10` for Scala 2.10.
 
 In order to build a new version of Flink for a different Scala version, please refer to the [Flink documentation](https://ci.apache.org/projects/flink/flink-docs-release-1.3/setup/building.html#scala-versions) (the link refers to Flink 1.3).
+
+## IDE Setup (IntelliJ IDEA)
+Import the project into IDEA as a Gradle-based project.
+
+Please install the Lombok plugin to be able to build from within the IDE.  The source code uses Lombok annotations to generate various helper code.
