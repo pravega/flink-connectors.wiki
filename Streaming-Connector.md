@@ -127,7 +127,12 @@ The data sink supports parallelization.  Use the `setParallelism` method to conf
 ### Event Routing
 Every event written to a Pravega stream has an associated routing key.  The routing key is the basis for event ordering.  See the [Pravega documentation](http://pravega.io/docs/pravega-concepts/#events) for details.
 
-To establish the routing key for each event, provide an implementation of `io.pravega.connectors.flink. PravegaEventRouter` when constructing the writer.
+To establish the routing key for each event, provide an implementation of `io.pravega.connectors.flink.PravegaEventRouter` when constructing the writer.
+
+### Event-Time Ordering
+For programs that use Flink's event time semantics, the connector library supports writing events in event time order.   In combination with a routing key, this establishes a well-understood ordering for each key in the output stream.
+
+Use the `FlinkPravegaUtils::writeToPravegaInEventTimeOrder` method to write a given `DataStream` to a Pravega stream using the given writer, with events automatically ordered by event time (on a per-key basis).
 
 ### Writer Modes
 Writer modes relate to guarantees about the persistence of events emitted by the sink to a Pravega stream.  The writer supports three writer modes:
