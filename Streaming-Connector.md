@@ -164,7 +164,7 @@ DataStream<MyEvent> stream = env.addSource(reader);
 ```
 
 ### Interoperability with Other Applications
-A common scenario is using Flink to process Pravega stream data produced by a non-Flink application.  The Pravega client library used by such an application defines the `io.pravega.client.stream.Serializer` interface for working with event data.  You may use implementations of `Serializer` directly in a Flink program via built-in adapters:
+A common scenario is using Flink to process Pravega stream data produced by a non-Flink application.  The Pravega client library used by such an application defines the [`io.pravega.client.stream.Serializer`](http://pravega.io/docs/javadoc/v0.1.0/clients/io/pravega/client/stream/Serializer.html) interface for working with event data.  You may use implementations of `Serializer` directly in a Flink program via built-in adapters:
 - `io.pravega.connectors.flink.serialization.PravegaSerializationSchema`
 - `io.pravega.connectors.flink.serialization.PravegaDeserializationSchema`
 
