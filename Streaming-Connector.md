@@ -170,8 +170,10 @@ A common scenario is using Flink to process Pravega stream data produced by a no
 
 Pass an instance of the appropriate Pravega de/serializer class to the adapter's constructor.  For example:
 ```java
+import io.pravega.client.stream.impl.JavaSerializer;
+...
 DeserializationSchema<MyEvent> adapter = new PravegaDeserializationSchema<>(
-    MyEvent.class, new io.pravega.client.stream.impl.JavaSerializer<MyEvent>());
+    MyEvent.class, new JavaSerializer<MyEvent>());
 FlinkPravegaReader<MyEvent> reader = new FlinkPravegaReader<>(..., adapter);
 DataStream<MyEvent> stream = env.addSource(reader);
 ```  
