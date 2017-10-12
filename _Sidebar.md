@@ -8,6 +8,7 @@
 * [[Streaming Connector]]
 * [[Batch Connector]]
 * [[Table Connector]]
+* [[Serialization]]
 
 **Development**
 
