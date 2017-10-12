@@ -14,7 +14,7 @@ for use within a Flink DataStream program.   See the below sections for details.
   - [Event Routing](#event-routing)
   - [Event Time Ordering](#event-time-ordering)
   - [Writer Modes](#writer-modes)
-- [Serialization](Serialization)
+- [Serialization](#serialization)
 - [Utilities](#utilities)
   - [Stream ID](#stream-id)
   - [FlinkPravegaParams](#flinkpravegaparams)
