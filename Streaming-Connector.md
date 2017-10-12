@@ -14,7 +14,7 @@ for use within a Flink DataStream program.   See the below sections for details.
   - [Event Routing](#event-routing)
   - [Event Time Ordering](#event-time-ordering)
   - [Writer Modes](#writer-modes)
-- [Serialization](#serialization)
+- [Data Serialization](#serialization)
 - [Utilities](#utilities)
   - [Stream ID](#stream-id)
   - [FlinkPravegaParams](#flinkpravegaparams)
@@ -145,7 +145,7 @@ In the current release, modes (1) and (2) are implemented with `FlinkPravegaWrit
 See the [Pravega documentation](http://pravega.io/docs/pravega-concepts/#transactions) for details on transactional behavior.
 
 ## Serialization
-_See the [Serialization](Data-Serialization) wiki page for more information._
+_See the [Data Serialization](Data-Serialization) wiki page for more information._
 
 ## Utilities
 ### Stream ID
