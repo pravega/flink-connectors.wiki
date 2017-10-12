@@ -53,7 +53,7 @@ The reader supports the following parameters:
 | `scope`                 | The source stream(s) scope name. |
 | `streamNames`           | The name(s) of stream(s) to read events from. |
 | `startTime`             | The start time from when to read events from. Use `0` to read all stream events from the beginning. |
-| `deserializationSchema` | The implementation with which to deserialize each stream event.  See the [Serialization](Serialization) page for more information. |
+| `deserializationSchema` | The implementation with which to deserialize each stream event.  See the [Serialization](#serialization) section for more information. |
 | `readerName`            | Advanced: unique identifier for data source state in the Flink state backend. |
 
 ### Parallelism
@@ -109,7 +109,7 @@ The writer supports the following parameters:
 | `controllerURI`       | The pravega controller endpoint address, e.g `tcp://localhost:9090` |
 | `scope`               | The destination stream's scope name. |
 | `streamName`          | The destination stream name. |
-| `serializationSchema` | The implementation with which to serialize each stream event. See the [Serialization](Serialization) page for more information. |
+| `serializationSchema` | The implementation with which to serialize each stream event. See the [Serialization](#serialization) section for more information. |
 | `router`              | The implementation with which to extract the routing key from each stream event. |
 
 The exactly-once writer supports the following additional parameters: 
@@ -145,7 +145,7 @@ In the current release, modes (1) and (2) are implemented with `FlinkPravegaWrit
 See the [Pravega documentation](http://pravega.io/docs/pravega-concepts/#transactions) for details on transactional behavior.
 
 ## Serialization
-_See the [Serialization](Serialization) wiki page for more information._
+_See the [Serialization](Data-Serialization) wiki page for more information._
 
 ## Utilities
 ### Stream ID
