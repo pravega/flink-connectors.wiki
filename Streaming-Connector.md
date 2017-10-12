@@ -22,10 +22,10 @@ for use within a Flink DataStream program.   See the below sections for details.
   - [FlinkPravegaParams](#flinkpravegaparams)
 
 ## Data Source (Reader)
-A Pravega stream may be used as a data source within a Flink program using an instance of `io.pravega.connectors.flink.FlinkPravegaReader`.
+A Pravega stream may be used as a data source within a Flink streaming program using an instance of `io.pravega.connectors.flink.FlinkPravegaReader`.  The reader reads a given Pravega stream as a [`DataStream`](https://ci.apache.org/projects/flink/flink-docs-release-1.3/api/java/org/apache/flink/streaming/api/datastream/DataStream.html) (the basic abstraction of the Flink Streaming API).
 
 Use the [`StreamExecutionEnvironment::addSource`](https://ci.apache.org/projects/flink/flink-docs-release-1.3/api/java/org/apache/flink/streaming/api/environment/StreamExecutionEnvironment.html#addSource-org.apache.flink.streaming.api.functions.source.SourceFunction-) method
-to add an instance of the reader to the dataflow program.
+to open a Pravega stream as a DataStream.
 
 Here's an example:
 ```java
@@ -36,9 +36,9 @@ DeserializationSchema<EventType> deserializer = ...
 long startTime = 0;
 
 FlinkPravegaReader<EventType> pravegaSource = new FlinkPravegaReader<>(
-        "tcp://localhost:9090",
+        URI.create("tcp://localhost:9090"),
         scopeName,
-        listOfStreams,
+        Collections.singleton(streamName),
         startTime,
         deserializer);
 DataStreamSource<EventType> dataStream = env.addSource(pravegaSource)
@@ -51,9 +51,9 @@ The reader supports the following parameters:
 
 | Parameter               | Description |
 | ----------------------- | ------------- |
-| `controllerURI`         | The pravega controller endpoint address, e.g `tcp://localhost:9090` |
+| `controllerURI`         | The pravega controller endpoint address, e.g. `tcp://localhost:9090` |
 | `scope`                 | The source stream(s) scope name. |
-| `streamNames`           | The list of stream names to read events from. |
+| `streamNames`           | The name(s) of stream(s) to read events from. |
 | `startTime`             | The start time from when to read events from. Use `0` to read all stream events from the beginning. |
 | `deserializationSchema` | The implementation with which to deserialize each stream event.  See the [Serialization](#serialization) section. |
 | `readerName`            | Advanced: unique identifier for data source state in the Flink state backend. |
