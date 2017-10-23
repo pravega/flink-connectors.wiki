@@ -12,3 +12,8 @@ See the **Table of Contents** (right sidebar) for more documentation.
 
 The connectors currently require Apache Flink version **1.3** or newer.
 The latest release of these connectors are linked against Flink release *1.3.1*, which should be compatible with all Flink *1.3.x* versions.
+
+## Releases
+_At this time, the master branch is aligned with Pravega 0.1.x.   For compatibility with Pravega 0.2.x, use the `dev-0.2` branch._
+
+
