@@ -46,7 +46,5 @@ The input format supports the following parameters:
 ### Parallelism
 The data source supports parallelization.  Use the `setParallelism` method to configure the number of parallel instances to execute.  The parallel instances consume the stream in a coordinated manner, each consuming one or more stream segments.
 
-_Note: Coordination is achieved with the use of a [Pravega State Synchronizer](http://pravega.io/docs/pravega-concepts/#state-synchronizers).  The synchronizer creates a backing stream that may be manually deleted after the job finishes._
-
 ## Serialization
 _See the [Data Serialization](Data-Serialization) wiki page for more information._
