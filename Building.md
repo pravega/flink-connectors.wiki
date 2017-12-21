@@ -35,9 +35,9 @@ Parts of the Apache Flink use the language or depend on libraries written in Sca
 If you use Scala code in the same application where you use the Apache Flink or the Flink connectors, you typically have to make sure you use a version of Flink that uses the same Scala version as your application.
 
 By default, the dependencies point to Flink for Scala **2.11**.
-To depend on released Flink artifacts for a different Scala version, you need to edit the `build.gradle` file and change all entries for the Flink dependencies to have a different Scala version suffix. For example, `flink-streaming-java_2.11` would be replaced by `flink-streaming-java_2.10` for Scala 2.10.
+To depend on released Flink artifacts for a different Scala version, you need to edit the `build.gradle` file and change all entries for the Flink dependencies to have a different Scala version suffix. For example, `flink-streaming-java_2.11` would be replaced by `flink-streaming-java_2.12` for Scala 2.12.
 
-In order to build a new version of Flink for a different Scala version, please refer to the [Flink documentation](https://ci.apache.org/projects/flink/flink-docs-release-1.3/setup/building.html#scala-versions) (the link refers to Flink 1.3).
+In order to build a new version of Flink for a different Scala version, please refer to the [Flink documentation](https://ci.apache.org/projects/flink/flink-docs-release-1.4/start/building.html#scala-versions) (the link refers to Flink 1.4).
 
 ## IDE Setup (IntelliJ IDEA)
 Import the project into IDEA as a Gradle-based project.
