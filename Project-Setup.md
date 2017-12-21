@@ -6,8 +6,8 @@
 *You can skip this step if you have a streaming project set up already.*
 
 The easiest way to set up a stream processing project with Apache Flink is to use these project templates and setup guidelines:
-  - [Project template for Java](https://ci.apache.org/projects/flink/flink-docs-release-1.3/quickstart/java_api_quickstart.html)
-  - [Project template for Scala](https://ci.apache.org/projects/flink/flink-docs-release-1.3/quickstart/scala_api_quickstart.html)
+  - [Project template for Java](https://ci.apache.org/projects/flink/flink-docs-release-1.4/quickstart/java_api_quickstart.html)
+  - [Project template for Scala](https://ci.apache.org/projects/flink/flink-docs-release-1.4/quickstart/scala_api_quickstart.html)
 
 After that, please follow the section below to add the Flink Pravega connectors to the project.
 
@@ -18,7 +18,7 @@ To add the Pravega connector dependencies to you project, add the following entr
 <dependency>
   <groupId>io.pravega</groupId>
   <artifactId>pravega-connectors-flink_2.11</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.2.0-SNAPSHOT</version>
 </dependency>
 ```
 
