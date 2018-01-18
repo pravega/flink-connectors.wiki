@@ -2,13 +2,14 @@ Building the connectors from source is only necessary when you want to use or co
 
 The connector project is linked to a specific version of Pravega, based on a git submodule pointing to a commit-id.  Gradle automatically builds Pravega as necessary to build the connector.
 
-## Clone the flink-connectors Repository
+## Build Steps
+### Clone the flink-connectors Repository
 Be sure to use the `--recursive` option when cloning the repository.   Alternately, update the submodules using:
 ```
 $ git submodule update
 ```
 
-## Build and install the Flink Connector library
+### Build and install the Flink Connector library
 
 Build and install the latest version of the Pravega Flink Connector library into your local Maven repository.
 
@@ -19,6 +20,7 @@ $ ./gradlew clean install
 
 The resulting jar file will be called `pravega-connectors-flink_2.11-<version>.jar`.
 
+## Customizing the Build
 ### Building against a custom Flink version
 
 You can check and change the Flink version that Pravega builds against via the `flinkVersion` variable in the `gradle.properties` file.
@@ -40,3 +42,14 @@ In order to build a new version of Flink for a different Scala version, please r
 Import the project into IDEA as a Gradle-based project.
 
 Please install the Lombok plugin to be able to build from within the IDE.  The source code uses Lombok annotations to generate various helper code.
+
+## Updating the Pravega dependency
+
+1. Update the submodule to the head of the master branch:
+```
+git submodule update --remote --merge
+```
+
+2. Build and test the connector.
+
+3. Commit the changes, including the updated commit-id.
