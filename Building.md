@@ -1,14 +1,11 @@
 Building the connectors from source is only necessary when you want to use or contribute to the latest (not yet released) version of the Pravega Flink connectors.
 
-*Note: There has not been a release of Pravega deployed to Maven Central, so currently all users have to build the connector from source.*
+The connector project is linked to a specific version of Pravega, based on a git submodule pointing to a commit-id.  Gradle automatically builds Pravega as necessary to build the connector.
 
-## Build and install Pravega
-
-To build and install the latest version of the Flink connector for Pravega libraries, you need to build the latest version of the main Pravega project as well.  This step installs Pravega libraries into your local Maven repository.  See Pravega documentation for more information on how to start a standalone server.
-
+## Clone the flink-connectors Repository
+Be sure to use the `--recursive` option when cloning the repository.   Alternately, update the submodules using:
 ```
-$ git clone https://github.com/pravega/pravega.git
-$./gradlew install
+$ git submodule update
 ```
 
 ## Build and install the Flink Connector library
