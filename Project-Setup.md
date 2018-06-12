@@ -18,13 +18,13 @@ To add the Pravega connector dependencies to you project, add the following entr
 <dependency>
   <groupId>io.pravega</groupId>
   <artifactId>pravega-connectors-flink_2.11</artifactId>
-  <version>0.2.0-SNAPSHOT</version>
+  <version>0.3.0-SNAPSHOT</version>
 </dependency>
 ```
 
 ## Running / deploying the application
 
-From Flink's perspective, the connector to Pravega is part of the streaming application (not part of Flink's core runtime), so the connector code must be part of the application's code artifact (JAR file).
+From Flink's perspective, the connector to Pravega is part of the streaming application (not part of Flink's core runtime), so the connector code must be part of the application's code artifact (JAR file).   Typically, a Flink application is bundled as a _fat-jar_ (also known as an _uber-jar_) such that all its dependencies are embedded.
 
 If you have set up the project via the above linked templates/guides, everything should be set up properly.
 
