@@ -5,6 +5,7 @@
 
 **Using**
 
+* [[Configuration]]
 * [[Streaming Connector]]
 * [[Batch Connector]]
 * [[Table Connector]]
