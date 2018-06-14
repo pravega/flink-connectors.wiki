@@ -4,6 +4,7 @@ for use with the Flink Streaming API.   See the below sections for details.
 ## Table of Contents
 - [Data Source (Reader)](#data-source-reader)
   - [Parameters](#parameters)
+  - [Input Stream(s)](#input-stream-s-)
   - [Parallelism](#parallelism)
   - [Checkpointing](#checkpointing)
   - [Timestamp Extraction / Watermark Emission](#timestamp-extraction--watermark-emission)
@@ -43,7 +44,29 @@ DataStream<MyClass> stream = env.addSource(pravegaSource);
 ```
 
 ### Parameters
-_See the [Configuration](Configuration) wiki page for more information._
+A builder API is provided to construct an instance of `FlinkPravegaReader`.  See the table below for a summary of builder properties.  Note that the builder accepts an instance of `PravegaConfig` for common configuration properties.  See the [Configuration](Configuration) wiki page for more information.
+
+|Method|Description|
+|------|-----------|
+|`withPravegaConfig`|The Pravega client configuration, which includes connection info, security info, and a default scope.|
+|`forStream`|The stream to be read, with optional start and/or end position.  May be called repeatedly to read numerous streams in parallel.|
+|`uid`|The uid to identify the checkpoint state of this source.|
+|`withReaderGroupScope`|The scope to store the reader group synchronization stream into.|
+|`withReaderGroupName`|The reader group name for display purposes.|
+|`withReaderGroupRefreshTime`|The interval for synchronizing the reader group state across parallel source instances.|
+|`withCheckpointInitiateTimeout`|The timeout for executing a checkpoint of the reader group state.|
+|`withDeserializationSchema`|The deserialization schema which describes how to turn byte messages into data types.|
+
+### Input Stream(s)
+Each stream in Pravega is contained by a scope.  A scope acts as a namespace for one or more streams.  The `FlinkPravegaReader` is able to read from numerous streams in parallel, even across scopes.  The builder API accepts both _qualified_ and _unqualified_ stream names.  By qualified, we mean that the scope is explicitly specified, e.g. `my-scope/my-stream`.   Unqualified stream names are assumed to refer to the default scope as set in the `PravegaConfig`.
+
+A stream may be specified in one of three ways:
+1. As a string containing a qualified name, in the form `scope/stream`.
+2. As a string containing an unqualified name, in the form `stream`.  Such streams are resolved to the default scope.
+3. As an instance of `io.pravega.client.stream.Stream`, e.g. `Stream.of("my-scope", "my-stream")`.
+
+### Stream Cuts
+A `StreamCut` represents a specific position in a Pravega stream, which may be obtained from various API interactions with the Pravega client.   The `FlinkPravegaReader` accepts a `StreamCut` as the start and/or end position of a given stream.
 
 ### Parallelism
 The data source supports parallelization.  Use the `setParallelism` method to configure the number of parallel instances to execute.  The parallel instances consume the stream in a coordinated manner, each consuming one or more stream segments.
