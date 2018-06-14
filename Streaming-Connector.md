@@ -15,9 +15,6 @@ for use within a Flink DataStream program.   See the below sections for details.
   - [Event Time Ordering](#event-time-ordering)
   - [Writer Modes](#writer-modes)
 - [Data Serialization](#serialization)
-- [Utilities](#utilities)
-  - [Stream ID](#stream-id)
-  - [FlinkPravegaParams](#flinkpravegaparams)
 
 ## Data Source (Reader)
 A Pravega stream may be used as a data source within a Flink streaming program using an instance of `io.pravega.connectors.flink.FlinkPravegaReader`.  The reader reads a given Pravega stream as a [`DataStream`](https://ci.apache.org/projects/flink/flink-docs-release-1.3/api/java/org/apache/flink/streaming/api/datastream/DataStream.html) (the basic abstraction of the Flink Streaming API).
