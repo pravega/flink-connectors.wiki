@@ -12,6 +12,13 @@ The Flink connector library for Pravega supports the Flink Streaming API, Table 
 ### PravegaConfig Class
 A top-level config object, `PravegaConfig`, is provided to establish a Pravega context for the Flink connector.  The config object automatically configures itself from environment variables, system properties, and program arguments (if provided).
 
+|Setting|Environment Variable /<br/>System Property /<br/>Program Argument|Default Value|
+|-------|-------------------------------------------------------------|-------------|
+|Controller URI|`PRAVEGA_CONTROLLER_URI`<br/>`pravega.controller.uri`<br/>`--controller`|`tcp://localhost:9090`|
+|Default Scope|`PRAVEGA_SCOPE`<br/>`pravega.scope`<br/>`--scope`|-|
+|Credentials|-|-|
+|Hostname Validation|-|`true`|
+
 The recommended way to create an instance of `PravegaConfig` is to pass an instance of `ParameterTool` to `fromParams`:
 ```java
 ParameterTool params = ParameterTool.fromArgs(args);
@@ -42,15 +49,6 @@ FlinkPravegaReader<MyClass> pravegaSource = FlinkPravegaReader.<MyClass>builder(
     .withPravegaConfig(config)
     .build();
 ```
-
-### Configuration Elements
-
-|Setting|Environment Variable|System Property|Program Argument|Default Value|
-|-------|-------------|--------------------|---------------|---------------------|
-|Controller URI|`PRAVEGA_CONTROLLER_URI`|`pravega.controller.uri`|`--controller`|`tcp://localhost:9090`|
-|Default Scope|`PRAVEGA_SCOPE`|`pravega.scope`|`--scope`|-|
-|Credentials|-|-|-|
-|Hostname Validation|-|-|-|`true`|
 
 ### Understanding the Default Scope
 The `PravegaConfig` establishes a default Pravega scope name that is used in two scenarios:
