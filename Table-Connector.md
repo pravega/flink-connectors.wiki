@@ -42,11 +42,11 @@ Note that the table source supports both the Flink streaming and batch environme
 |----------------------|-----------------------------------------------------------------------|
 |`withPravegaConfig`|The Pravega client configuration, which includes connection info, security info, and a default scope.|
 |`forStream`|The stream to be read from, with optional start and/or end position.  May be called repeatedly to read numerous streams in parallel.|
-|`uid`|The uid to identify the checkpoint state of this source.|
-|`withReaderGroupScope`|The scope to store the reader group synchronization stream into.|
-|`withReaderGroupName`|The reader group name for display purposes.|
-|`withReaderGroupRefreshTime`|The interval for synchronizing the reader group state across parallel source instances.|
-|`withCheckpointInitiateTimeout`|The timeout for executing a checkpoint of the reader group state.|
+|`uid`|The uid to identify the checkpoint state of this source.  _Applies only to streaming API._|
+|`withReaderGroupScope`|The scope to store the reader group synchronization stream into.  _Applies only to streaming API._|
+|`withReaderGroupName`|The reader group name for display purposes.  _Applies only to streaming API._|
+|`withReaderGroupRefreshTime`|The interval for synchronizing the reader group state across parallel source instances.  _Applies only to streaming API._|
+|`withCheckpointInitiateTimeout`|The timeout for executing a checkpoint of the reader group state.  _Applies only to streaming API._|
 |`withSchema`|The table schema which describes which JSON fields to expect.|
 |`failOnMissingField`|A flag indicating whether to fail if a JSON field is missing.|
 
