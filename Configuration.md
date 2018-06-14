@@ -3,6 +3,7 @@ The Flink connector library for Pravega supports the Flink Streaming API, Table 
 ## Table of Contents
 - [Common Configuration](#common-configuration)
   - [PravegaConfig Class](#pravegaconfig-class)
+  - [Creating PravegaConfig](#creating-pravegaconfig)
   - [Using PravegaConfig](#using-pravegaconfig)
   - [Configuration Elements](#configuration-elements)
   - [Understanding the Default Scope](#understanding-the-default-scope)
@@ -19,6 +20,7 @@ A top-level config object, `PravegaConfig`, is provided to establish a Pravega c
 |Credentials|-|-|
 |Hostname Validation|-|`true`|
 
+### Creating PravegaConfig
 The recommended way to create an instance of `PravegaConfig` is to pass an instance of `ParameterTool` to `fromParams`:
 ```java
 ParameterTool params = ParameterTool.fromArgs(args);
