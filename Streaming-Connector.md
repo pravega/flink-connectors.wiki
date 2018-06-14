@@ -4,7 +4,7 @@ for use with the Flink Streaming API.   See the below sections for details.
 ## Table of Contents
 - [Data Source (Reader)](#data-source-reader)
   - [Parameters](#parameters)
-  - [Input Stream(s)](#input-stream-s-)
+  - [Input Stream(s)](#input-streams)
   - [Parallelism](#parallelism)
   - [Checkpointing](#checkpointing)
   - [Timestamp Extraction / Watermark Emission](#timestamp-extraction--watermark-emission)
@@ -46,16 +46,16 @@ DataStream<MyClass> stream = env.addSource(pravegaSource);
 ### Parameters
 A builder API is provided to construct an instance of `FlinkPravegaReader`.  See the table below for a summary of builder properties.  Note that the builder accepts an instance of `PravegaConfig` for common configuration properties.  See the [Configuration](Configuration) wiki page for more information.
 
-|Method|Description|
-|------|-----------|
+|Method                |Description|
+|----------------------|-----------------------------------------------------------------------|
 |`withPravegaConfig`|The Pravega client configuration, which includes connection info, security info, and a default scope.|
-|`forStream`|The stream to be read, with optional start and/or end position.  May be called repeatedly to read numerous streams in parallel.|
+|`forStream`|The stream to be read from, with optional start and/or end position.  May be called repeatedly to read numerous streams in parallel.|
 |`uid`|The uid to identify the checkpoint state of this source.|
 |`withReaderGroupScope`|The scope to store the reader group synchronization stream into.|
 |`withReaderGroupName`|The reader group name for display purposes.|
 |`withReaderGroupRefreshTime`|The interval for synchronizing the reader group state across parallel source instances.|
 |`withCheckpointInitiateTimeout`|The timeout for executing a checkpoint of the reader group state.|
-|`withDeserializationSchema`|The deserialization schema which describes how to turn byte messages into data types.|
+|`withDeserializationSchema`|The deserialization schema which describes how to turn byte messages into events.|
 
 ### Input Stream(s)
 Each stream in Pravega is contained by a scope.  A scope acts as a namespace for one or more streams.  The `FlinkPravegaReader` is able to read from numerous streams in parallel, even across scopes.  The builder API accepts both _qualified_ and _unqualified_ stream names.  By qualified, we mean that the scope is explicitly specified, e.g. `my-scope/my-stream`.   Unqualified stream names are assumed to refer to the default scope as set in the `PravegaConfig`.
@@ -121,7 +121,16 @@ stream.addSink(pravegaSink);
 ```
 
 ### Parameters
-_See the [Configuration](Configuration) wiki page for more information._
+A builder API is provided to construct an instance of `FlinkPravegaReader`.  See the table below for a summary of builder properties.  Note that the builder accepts an instance of `PravegaConfig` for common configuration properties.  See the [Configuration](Configuration) wiki page for more information.
+
+|Method                |Description|
+|----------------------|-----------------------------------------------------------------------|
+|`withPravegaConfig`|The Pravega client configuration, which includes connection info, security info, and a default scope.|
+|`forStream`|The stream to be written to.|
+|`withWriterMode`|The writer mode to provide best-effort, at-least-once, or exactly-once guarantees.|
+|`withTxnTimeout`|The timeout for the Pravega transaction that supports the exactly-once writer mode.|
+|`withSerializationSchema`|The serialization schema which describes how to turn events into byte messages.|
+|`withEventRouter`|The router function which determines the routing key for a given event.|
 
 ### Parallelism
 The data sink supports parallelization.  Use the `setParallelism` method to configure the number of parallel instances to execute.
