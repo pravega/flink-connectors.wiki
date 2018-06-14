@@ -45,12 +45,12 @@ FlinkPravegaReader<MyClass> pravegaSource = FlinkPravegaReader.<MyClass>builder(
 
 ### Configuration Elements
 
-|Setting|Default Value|Environment Variable|System Property|Program Argument|
+|Setting|Environment Variable|System Property|Program Argument|Default Value|
 |-------|-------------|--------------------|---------------|---------------------|
-|Controller URI|`tcp://localhost:9090`|`PRAVEGA_CONTROLLER_URI`|`pravega.controller.uri`|`--controller`|
-|Default Scope|-|`PRAVEGA_SCOPE`|`pravega.scope`|`--scope`|
+|Controller URI|`PRAVEGA_CONTROLLER_URI`|`pravega.controller.uri`|`--controller`|`tcp://localhost:9090`|
+|Default Scope|`PRAVEGA_SCOPE`|`pravega.scope`|`--scope`|-|
 |Credentials|-|-|-|
-|Hostname Validation|`true`|-|-|-|
+|Hostname Validation|-|-|-|`true`|
 
 ### Understanding the Default Scope
 The `PravegaConfig` establishes a default Pravega scope name that is used in two scenarios:
