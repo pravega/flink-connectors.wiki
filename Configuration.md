@@ -2,24 +2,16 @@ The Flink connector library for Pravega supports the Flink Streaming API, Table 
 
 ## Table of Contents
 - [Common Configuration](#common-configuration)
+  - [PravegaConfig Class](#pravegaconfig-class)
+  - [Using PravegaConfig](#using-pravegaconfig)
   - [Configuration Elements](#configuration-elements)
-  - [Creating a PravegaConfig Object](#creating-a-pravegaconfig-object)
-  - [Using a PravegaConfig Object](#using-a-pravegaconfig-object)
   - [Understanding the Default Scope](#understanding-the-default-scope)
 
 ## Common Configuration
+
+### PravegaConfig Class
 A top-level config object, `PravegaConfig`, is provided to establish a Pravega context for the Flink connector.  The config object automatically configures itself from environment variables, system properties, and program arguments (if provided).
 
-### Configuration Elements
-
-|Setting|Default Value|Environment Variable|System Property|Program Argument|
-|-------|-------------|--------------------|---------------|---------------------|
-|Controller URI|`tcp://localhost:9090`|`PRAVEGA_CONTROLLER_URI`|`pravega.controller.uri`|`--controller`|
-|Default Scope|-|`PRAVEGA_SCOPE`|`pravega.scope`|`--scope`|
-|Credentials|-|-|-|
-|Hostname Validation|`true`|-|-|-|
-
-### Creating a PravegaConfig Object
 The recommended way to create an instance of `PravegaConfig` is to pass an instance of `ParameterTool` to `fromParams`:
 ```java
 ParameterTool params = ParameterTool.fromArgs(args);
@@ -40,7 +32,7 @@ PravegaConfig config = PravegaConfig.fromDefaults()
     .withHostnameValidation(false);
 ```
 
-### Using a PravegaConfig Object
+### Using PravegaConfig
 All of the various source and sink classes provided with the connector library have a builder-style API which accepts a `PravegaConfig` for common configuration.  Pass a `PravegaConfig` object to the respective builder via `withPravegaConfig`.  For example:
 ```java
 PravegaConfig config = ...;
@@ -50,6 +42,15 @@ FlinkPravegaReader<MyClass> pravegaSource = FlinkPravegaReader.<MyClass>builder(
     .withPravegaConfig(config)
     .build();
 ```
+
+### Configuration Elements
+
+|Setting|Default Value|Environment Variable|System Property|Program Argument|
+|-------|-------------|--------------------|---------------|---------------------|
+|Controller URI|`tcp://localhost:9090`|`PRAVEGA_CONTROLLER_URI`|`pravega.controller.uri`|`--controller`|
+|Default Scope|-|`PRAVEGA_SCOPE`|`pravega.scope`|`--scope`|
+|Credentials|-|-|-|
+|Hostname Validation|`true`|-|-|-|
 
 ### Understanding the Default Scope
 The `PravegaConfig` establishes a default Pravega scope name that is used in two scenarios:
