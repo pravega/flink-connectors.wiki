@@ -14,29 +14,45 @@ to open a Pravega stream as a DataSet.
 
 Here's an example:
 ```java
+// Define the Pravega configuration
+PravegaConfig config = PravegaConfig.fromParams(params);
+
 // Define the event deserializer 
 DeserializationSchema<EventType> deserializer = ...
 
-FlinkPravegaInputFormat<EventType> input = new FlinkPravegaInputFormat<>(
-        URI.create("tcp://localhost:9090"),
-        scopeName,
-        Collections.singleton(streamName),
-        deserializer);
+// Define the input format based on a Pravega stream
+FlinkPravegaInputFormat<EventType> inputFormat = FlinkPravegaInputFormat.<EventType>builder()
+    .forStream(...)
+    .withPravegaConfig(config)
+    .withDeserializationSchema(deserializer)
+    .build();
 
-DataSource<EventType> dataSet = env.createInput(input, TypeInformation.of(EventType.class)
+DataSource<EventType> dataSet = env.createInput(inputFormat, TypeInformation.of(EventType.class)
                                    .setParallelism(2);
 ...
 ```
 
 ### Parameters
-The input format supports the following parameters:
+A builder API is provided to construct an instance of `FlinkPravegaInputFormat`.  See the table below for a summary of builder properties.  Note that the builder accepts an instance of `PravegaConfig` for common configuration properties.  See the [Configuration](Configuration) wiki page for more information.
 
-| Parameter               | Description |
-| ----------------------- | ------------- |
-| `controllerURI`         | The pravega controller endpoint address, e.g. `tcp://localhost:9090` |
-| `scope`                 | The source stream(s) scope name. |
-| `streamNames`           | The name(s) of stream(s) to read events from. |
-| `deserializationSchema` | The implementation with which to deserialize each stream event.  See the [Serialization](#serialization) section.|
+|Method                |Description|
+|----------------------|-----------------------------------------------------------------------|
+|`withPravegaConfig`|The Pravega client configuration, which includes connection info, security info, and a default scope.|
+|`forStream`|The stream to be read from, with optional start and/or end position.  May be called repeatedly to read numerous streams in parallel.|
+|`withDeserializationSchema`|The deserialization schema which describes how to turn byte messages into events.|
+
+### Input Stream(s)
+Each stream in Pravega is contained by a scope.  A scope acts as a namespace for one or more streams.  The `FlinkPravegaReader` is able to read from numerous streams in parallel, even across scopes.  The builder API accepts both _qualified_ and _unqualified_ stream names.  By qualified, we mean that the scope is explicitly specified, e.g. `my-scope/my-stream`.   Unqualified stream names are assumed to refer to the default scope as set in the `PravegaConfig`.
+
+A stream may be specified in one of three ways:
+1. As a string containing a qualified name, in the form `scope/stream`.
+2. As a string containing an unqualified name, in the form `stream`.  Such streams are resolved to the default scope.
+3. As an instance of `io.pravega.client.stream.Stream`, e.g. `Stream.of("my-scope", "my-stream")`.
+
+### Stream Cuts
+A `StreamCut` represents a specific position in a Pravega stream, which may be obtained from various API interactions with the Pravega client.   The `FlinkPravegaReader` accepts a `StreamCut` as the start and/or end position of a given stream.
+
+If unspecified, the default start position is the earliest available data.  The default end position is all available data as of when job execution begins.
 
 ### Parallelism
 The data source supports parallelization.  Use the `setParallelism` method to configure the number of parallel instances to execute.  The parallel instances consume the stream in a coordinated manner, each consuming one or more stream segments.
