@@ -1,6 +1,12 @@
 The Flink connector library for Pravega provides a table source and table sink for use with the Flink Table API.  The Table API provides a unified API for both the Flink streaming and batch environment.  See the below sections for details.
 
 ## Table of Contents
+- [Table Source](#table-source)
+  - [Parameters](#parameters)
+  - [Custom Formats](#custom-formats)
+- [Table Sink](#table-sink)
+  - [Parameters](#parameters-1)
+  - [Custom Formats](#custom-formats-1)
 
 ## Table Source
 A Pravega stream may be used as a table source within a Flink table program.  The Flink Table API is oriented around Flink's `TableSchema` classes which describe the table fields.  A concrete subclass of `FlinkPravegaTableSource` is then used to parse raw stream data as `Row` objects that conform to the table schema.  The connector library provides out-of-box support for JSON-formatted data with `FlinkPravegaJsonTableSource`, and may be extended to support other formats.
