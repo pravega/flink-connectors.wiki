@@ -3,8 +3,10 @@ The Flink connector library for Pravega makes it possible to use a Pravega strea
 ## Table of Contents
 - [Data Source (InputFormat)](#data-source-inputformat)
   - [Parameters](#parameters)
+  - [Input Stream(s)](#input-streams)
+  - [Stream Cuts](#stream-cuts)
   - [Parallelism](#parallelism)
-- [Data Serialization](#serialization)
+- [Serialization](#serialization)
 
 ## Data Source (InputFormat)
 A Pravega stream may be used as a data source within a Flink batch program using an instance of `io.pravega.connectors.flink.FlinkPravegaInputFormat`.  The input format reads a given Pravega stream as a [`DataSet`](https://ci.apache.org/projects/flink/flink-docs-release-1.3/api/java/org/apache/flink/api/scala/DataSet.html) (the basic abstraction of the Flink Batch API).   Note that the stream elements are considered to be _unordered_ in the batch programming model.
