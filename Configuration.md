@@ -14,6 +14,7 @@ The Flink connector library for Pravega supports the Flink Streaming API, Table 
 A top-level config object, `PravegaConfig`, is provided to establish a Pravega context for the Flink connector.  The config object automatically configures itself from environment variables, system properties, and program arguments.
 
 Here's a summary of the information sources that `PravegaConfig` uses:
+
 |Setting|Environment Variable /<br/>System Property /<br/>Program Argument|Default Value|
 |-------|-------------------------------------------------------------|-------------|
 |Controller URI|`PRAVEGA_CONTROLLER_URI`<br/>`pravega.controller.uri`<br/>`--controller`|`tcp://localhost:9090`|
