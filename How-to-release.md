@@ -62,7 +62,7 @@ Run the following commands, assuming for the sake of example that the branch we 
    > ./gradlew clean install
 ```
 
-The files resulting from the build will be under `~/.m2/repository/io/pravega/pravega-connectors-flink_2.11`. For each one of the `.jar` files in that directory, generate checksums (currently `md5`, `sha1`, and `sha256`). It is easy to do it with a simple bash script along the lines of:
+The files resulting from the build will be under `~/.m2/repository/io/pravega/pravega-connectors-flink_2.11/<RELEASE-VERSION>`. For each one of the `.jar` files in that directory, generate checksums (currently `md5`, `sha1`, and `sha256`). It is easy to do it with a simple bash script along the lines of:
 
 ```
 #!/bin/bash
@@ -76,7 +76,7 @@ for file in ./*.jar ; do shasum -a 256 $file > $file.sha256 ; done
 
 ## Step 3: Upload the files to the pre-release draft
 
-In the pre-release draft on GitHub, upload all the files under `build/distributions`. Follow the instructions on the page, it is straightforward.
+In the pre-release draft on GitHub, upload all the jar files (and its checksums) under `~/.m2/repository/io/pravega/pravega-connectors-flink_2.11/<RELEASE-VERSION>`. Follow the instructions on the page, it is straightforward.
 
 ## Step 4: Release notes
 
