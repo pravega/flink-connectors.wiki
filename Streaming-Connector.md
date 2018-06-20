@@ -128,7 +128,7 @@ A builder API is provided to construct an instance of `FlinkPravegaReader`.  See
 |`withPravegaConfig`|The Pravega client configuration, which includes connection info, security info, and a default scope.|
 |`forStream`|The stream to be written to.|
 |`withWriterMode`|The writer mode to provide best-effort, at-least-once, or exactly-once guarantees.|
-|`withTxnTimeout`|The timeout for the Pravega transaction that supports the exactly-once writer mode.|
+|`withTxnLeaseRenewalPeriod`|The transaction lease renewal period that supports the exactly-once writer mode.|
 |`withSerializationSchema`|The serialization schema which describes how to turn events into byte messages.|
 |`withEventRouter`|The router function which determines the routing key for a given event.|
 
