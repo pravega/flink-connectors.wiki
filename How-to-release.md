@@ -67,12 +67,9 @@ The files resulting from the build will be under `~/.m2/repository/io/pravega/pr
 ```
 #!/bin/bash
 
-for file in ./*.tgz ; do md5sum $file > $file.md5 ; done
-for file in ./*.tgz ; do shasum -a 1 $file > $file.sha1 ; done
-for file in ./*.tgz ; do shasum -a 256 $file > $file.sha256 ; done
-for file in ./*.zip ; do md5sum $file > $file.md5 ; done
-for file in ./*.zip ; do shasum -a 1 $file > $file.sha1 ; done
-for file in ./*.zip ; do shasum -a 256 $file > $file.sha256 ; done
+for file in ./*.jar ; do md5sum $file > $file.md5 ; done
+for file in ./*.jar ; do shasum -a 1 $file > $file.sha1 ; done
+for file in ./*.jar ; do shasum -a 256 $file > $file.sha256 ; done
 ```
 
 *Note*: In the future, we might want to automate the generation of checksums via gradle.
