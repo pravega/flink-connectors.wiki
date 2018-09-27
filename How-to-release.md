@@ -1,5 +1,7 @@
 If you are releasing a version of Pravega/Flink Connector, then you must read and follow the instructions. The steps here are based on the experience we are building across releases, so if you see any point that requires changes or more detail, feel free to raise it or modify the document.
 
+> If you are updating Flink version, please make sure any new features or changes introduced in Flink are addressed in the connector.
+
 # Preparing the branch
 
 Preparing the branch consists of making any necessary changes to the branch you will be working on as part of releasing. There are two possible situations:
