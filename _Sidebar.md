@@ -1,4 +1,5 @@
 **Quick Links**
+* [[Home]]
 * [[Building]]
 * [[Project Setup]]
 * [[How to release]]
