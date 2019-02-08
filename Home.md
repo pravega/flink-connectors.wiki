@@ -6,14 +6,5 @@ Build end-to-end stream processing pipelines that use Pravega as the stream stor
 
 See the **Table of Contents** (right sidebar) for more documentation.
 
-## System Requirements
-
-**Java 8** or greater is required.
-
-The connectors currently require Apache Flink version **1.4** or newer.
-The latest release of these connectors are linked against Flink release *1.4.0*, which should be compatible with all Flink *1.4.x* versions.
-
-## Releases
-_At this time, the master branch links to Pravega as a source-based dependency with a specific commit-id._
-
+Please see [Pravega](http://pravega.io/) project documentation to see more information about the connectors implementation.
 
