@@ -14,4 +14,3 @@
 **Development**
 
 * [[Building]]
-* [[Contributing]]
