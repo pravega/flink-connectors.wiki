@@ -125,7 +125,7 @@ Once you are ready, run the following steps:
 * Under Build Promotion -> Staging Repositories, locate the staging repository that was created for the latest publish (format iopravega-XXXX, for example iopravega-1004)
 * Select the repository and select the Close button in the top menu bar. This will perform validations to ensure that the contents meets the maven requirements (contains signatures, javadocs, sources, etc). This operation takes a short time to complete, press the Refresh button in the top menu bar occasionally until the operation completes.
 * Once the operation completes, locate the URL field in the Summary tab of the newly closed repository (it will be something like https://oss.sonatype.org/content/repositories/iopravega-XXXX where XXXX is the number of the staging repository). This should be tested to ensure that all artifacts are present and functions as expected.
-* To test, use for example, the `pravega-samples` and checkout `develop` branch to verify that it can locate and build with the staging artifacts. Concretely:
+* To test, use for example, the `pravega-samples` and checkout `dev` branch to verify that it can locate and build with the staging artifacts. Concretely:
     1. Change `pravegaVersion` and `connectorVersion` in `gradle.properties` to the staging version
     2. Run `./gradlew clean build`
 * When satisfied that everything is working, you can select the Release button in the top menu bar.
