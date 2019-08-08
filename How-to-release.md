@@ -135,4 +135,11 @@ Once you are ready, run the following steps:
 
 Once the release is done, create an issue and corresponding pull request to change the `connectorVersion` in `gradle.properties` to `X.Y.(Z+1)-SNAPSHOT` for the release branch.
 
+## Generate documentation files for publishing
+For generating the documentation files for publishing to http://pravega.io site, run the following command from the `flink-connector` workspace location and it generate the docs under `<CONNECTOR_HOME>/build/mkdocs/documentation/generated/` location.
+
+```
+./gradlew clean mkdocsBuild
+```
+
 # Done!
