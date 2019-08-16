@@ -4,4 +4,4 @@
 * [[Project Setup]]
 * [[How to release]]
 * [[Publishing Artifacts]]
-* [[Updating Pravega submodule]]
+* [[Updating Pravega sub module]]
