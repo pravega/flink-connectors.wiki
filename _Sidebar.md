@@ -3,5 +3,6 @@
 * [[Building]]
 * [[Project Setup]]
 * [[How to release]]
+* [[Support for multiple Flink versions]]
 * [[Publishing Artifacts]]
 * [[Updating Pravega sub module]]
