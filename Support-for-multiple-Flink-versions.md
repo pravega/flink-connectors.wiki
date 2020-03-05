@@ -5,7 +5,8 @@ Pravega Flink connector maintains the most recent **three** minor version of Fli
 
 | Connector release | Latest Flink version | Supported Flink versions |
 |-------------------|----------------------|--------------------------|
-| 0.6.0             | 1.9                  | 1.9, 1.8, 1.7            |
+| 0.6.0/0.6.1/0.6.2 | 1.9                  | 1.9, 1.8, 1.7            |
+| 0.7.0             | 1.9                  | 1.9, 1.8, 1.7            |
 
 # Branch naming
 
