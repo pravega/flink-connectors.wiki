@@ -3,10 +3,10 @@
 Since Pravega `0.6.0`, the connector support multiple Flink versions. Users should provide the Flink Major-Minor version to find the direct artifact of the Pravega Flink connector.
 Pravega Flink connector maintains the most recent **three** minor version of Flink. See below table for the supported versions.
 
-| Connector release | Latest Flink version | Supported Flink versions |
-|-------------------|----------------------|--------------------------|
-| 0.6.0/0.6.1/0.6.2 | 1.9                  | 1.9, 1.8, 1.7            |
-| 0.7.0             | 1.9                  | 1.9, 1.8, 1.7            |
+|    Connector release    | Latest Flink version | Supported Flink versions |
+|-------------------------|----------------------|--------------------------|
+| 0.6.0/0.6.1/0.6.2/0.7.0 | 1.9                  | 1.9, 1.8, 1.7            |
+| 0.7.1                   | 1.10                 | 1.10, 1.9, 1.8           |
 
 # Branch naming
 
