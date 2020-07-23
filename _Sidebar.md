@@ -6,3 +6,4 @@
 * [[Support for multiple Flink versions]]
 * [[Publishing Artifacts]]
 * [[Updating Pravega sub module]]
+* [[FLIP 27 integration]]
