@@ -16,11 +16,12 @@ public class FlinkPravegaSource<T> implements Source<T, PravegaSplit, List<Prave
 ```
 
 #### `Split`
-A `Split` is an `EventStreamReader` with a Position. To keep it serialable, we will not keep the reader inside, it will just contain the position, the reader ID as the split ID.
+A `Split` is an `EventStreamReader` with a Position. To keep it serializable, we will not keep the reader inside, it will just contain the position, the reader ID as the split ID. The position is recorded for recovery.
 Dependency from Pravega team: We should get `Position` to implement `Serializable`.
 ```
 public class PravegaSplit implements SourceSplit, Serializable {}
 ```
+**Alternatives:** It can also be considered as a segment, we also have this implementation using Pravega Batch Client in `FlinkPravegaInputFormat`. However, the ordering is not guaranteed, so this thought is abandoned. 
 
 #### `SplitEnumerator`
 The `SplitEnumerator` is a single instance on Flink jobmanager. It connects to a Pravega reader group with the pravega stream. It is the "brain" of the source to initialize the reader group when it starts and create the readers. The reader number is the same as the subtask number(parallelism).
