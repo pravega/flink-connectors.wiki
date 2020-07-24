@@ -28,6 +28,8 @@ The `SplitEnumerator` is a single instance on Flink jobmanager. It connects to a
 ```
 public class PravegaSplitEnumerator implements SplitEnumerator<PravegaSplit, List<PravegaSplit>> {}
 ```
+`addSplitsBack(List<PravegaSplit> splits, int subtaskId)` function will deal with the data recovery.
+`addReader(int subtaskId)` function will check with the current parallelism, create the reader accordingly and update the assignment (always one-to-one mapping).
 
 #### `SourceReader`
 The `SourceReader` has a default recommended Flink implementation `SourceReaderBase`. This one constructs with three major components, `SplitReader` and `SplitFetcherManager` and `RecordEmitter`. With this recommended API, it allows us to just provide a `SplitReader` abstraction to implement this as a whole.
@@ -45,7 +47,3 @@ public class PravegaSplitReader<T> implements SplitReader<EventRead<T>, PravegaS
 We can use the Flink `SingleThreadFetcherManager` as the `SplitFetcherManager`, This fetcher is single threaded and will add all the readers to it.
 
 `RecordEmitter` is actually a function to turn `EventRead<T>` into `T`. We should offer a default implementation for just get the event, but we can also let user to DIY, especially when they want to index with the Pravega metadata. We have similar implementation in https://github.com/pravega/flink-connectors/issues/180
-
-
-## Some remaining questions
-- Recovery: If a split reader died, how should we bring the split reader up without data loss. I did not see any recovery methods of the `SplitReader`. Should it be done in the contructor method?
