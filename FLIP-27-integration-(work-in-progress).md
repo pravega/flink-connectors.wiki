@@ -4,20 +4,18 @@ Here is the API introduction documents. https://ci.apache.org/projects/flink/fli
 
 ## Constraints
 - We will first focus on the streaming API with the implementation, batch is not considered here because it will go along another way to implement.
-- Considering the abstraction of `Split` is on reader level, the end-to-end auto-scaling support is not considered. Increase reader number if we monitor scale-up events in the stream will be a separate task for this.
 - The Pravega watermark support is synchronized under reader group level, this is different from Flink assumption which can be split level. So we cannot take the Pravega watermark support with this new API.
 
 ## Concept mapping
 
 ### `Source`
-The `Source` is a factory class to create the instances of the below concepts. It manages a reader group with a builder style constructor with user provided `ReaderGroupConfig`. We can reuse the current `AbstractStreamingReaderBuilder` to build such a source. We will keep a list of `PravegaSplit` in the Flink state for recovery. This will be different with triggering Pravega checkpoint in the current `FlinkPravegaReader` API.
+The `Source` is a factory class to create the instances of the below concepts. It manages a reader group with a builder style constructor with user provided `ReaderGroupConfig`. We can reuse the current `AbstractStreamingReaderBuilder` to build such a source.
 ```
-public class FlinkPravegaSource<T> implements Source<T, PravegaSplit, List<PravegaSplit>> {}
+public class FlinkPravegaSource<T> implements Source<T, PravegaSplit, Checkpoint> {}
 ```
 
 #### `Split`
-A `Split` is an `EventStreamReader` with a Position. To keep it serializable, we will not keep the reader inside, it will just contain the position, the reader ID as the split ID. The position is recorded for recovery.
-Dependency from Pravega team: We should get `Position` to implement `Serializable`.
+A `Split` represents an `EventStreamReader`, but with no operations and keep stateless. To keep it serializable, we will not keep the reader inside.
 ```
 public class PravegaSplit implements SourceSplit, Serializable {}
 ```
@@ -26,9 +24,11 @@ public class PravegaSplit implements SourceSplit, Serializable {}
 #### `SplitEnumerator`
 The `SplitEnumerator` is a single instance on Flink jobmanager. It connects to a Pravega reader group with the pravega stream. It is the "brain" of the source to initialize the reader group when it starts and create the readers. The reader number is the same as the subtask number(parallelism).
 ```
-public class PravegaSplitEnumerator implements SplitEnumerator<PravegaSplit, List<PravegaSplit>> {}
+public class PravegaSplitEnumerator implements SplitEnumerator<PravegaSplit, Checkpoint> {}
 ```
-`addSplitsBack(List<PravegaSplit> splits, int subtaskId)` function will deal with the data recovery.
+`start()` method will help to initiate reader group manager, reader group and reset the group to the checkpoint position if checkpoint isn't null.
+`snapshotState()` moethod will deal with the data recovery, it will call readerGroup::initiateCheckpoint to get a checkpoint for recovery. This call will be handled in another thread pool instead of the split enumerator thread.
+`addSplitsBack(List<PravegaSplit> splits, int subtaskId)` method is called when it tries to "regionly" recover from a failure to assign unassigned splits. We will throw an intentional exception here to trigger a global recovery. This will shutdown the reader group, recreate it and recover it from the latest checkpoint.
 `addReader(int subtaskId)` function will check with the current parallelism, create the reader accordingly and update the assignment (always one-to-one mapping).
 
 #### `SourceReader`
@@ -44,6 +44,10 @@ The `SplitReader` is actually an instance of a `EventStreamReader`. It has a `fe
 public class PravegaSplitReader<T> implements SplitReader<EventRead<T>, PravegaSplit> {}
 ```
 
-We can use the Flink `SingleThreadFetcherManager` as the `SplitFetcherManager`, This fetcher is single threaded and will add all the readers to it.
+We can use the Flink `SingleThreadFetcherManager` as the `SplitFetcherManager`, This fetcher is single threaded and gather the events read from all the online readers on their own task threads.
 
 `RecordEmitter` is actually a function to turn `EventRead<T>` into `T`. We should offer a default implementation for just get the event, but we can also let user to DIY, especially when they want to index with the Pravega metadata. We have similar implementation in https://github.com/pravega/flink-connectors/issues/180
+
+## Workflow graph
+
+![flip27](https://github.com/crazyzhou/flink-connectors/blob/brian-1.11-test/flip27.jpg)
