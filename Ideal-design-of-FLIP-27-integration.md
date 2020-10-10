@@ -53,6 +53,7 @@ public class PravegaSplitReader<T> implements SplitReader<EventRead<T>, PravegaS
 ### Proposed Pravega API changes
 
 #### ManualEventStreamReader
+This new API should be added separately, it will not influence current `EventStreamReader` API. This manual reader can not belong to a reader group, it can be independent and doesn't require state synchronizer to store and keep the reader group state in-sync.  
 
 ```java
 // Add a segment to the reader
@@ -68,7 +69,7 @@ List<(SegmentID, beginOffset, endOffset)> getSegments()
 
 // Read the event from any of the added segments, returns a eventRead object just as normal reader
 // EventRead.Position will contain last read offset from each segment
-// EventRead.SegmentID needs to be added (info is in EventPointer but private)
+// EventRead.SegmentID needs to be added to figure out which segment the event comes from (info is now in EventPointer but private)
 // End of bounded segment
 //      1. readNextEvent should remove the segment from the list of segments to read.
 // Handling Segment Sealing
