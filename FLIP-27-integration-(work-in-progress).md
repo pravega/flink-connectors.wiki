@@ -56,7 +56,3 @@ public class PravegaSplitReader<T> implements SplitReader<EventRead<T>, PravegaS
 
 
 `RecordEmitter` is actually a function to turn `EventRead<T>` into `T`. We should offer a default implementation for just get the event, but we can also let user to DIY, especially when they want to index with the Pravega metadata. We have similar implementation in https://github.com/pravega/flink-connectors/issues/180
-
-## Workflow graph
-
-![flip27](https://github.com/crazyzhou/flink-connectors/blob/brian-1.11-test/flip27.jpg)
