@@ -2,10 +2,6 @@
 Flink 1.11 introduced new Data Source API as part of [FLIP-27](https://cwiki.apache.org/confluence/display/FLINK/FLIP-27%3A+Refactor+Source+Interface).
 Here is the API introduction documents. https://ci.apache.org/projects/flink/flink-docs-release-1.11/dev/stream/sources.html
 
-## Constraints
-- We will first focus on the streaming API with the implementation, batch is not considered here because it will go along another way to implement.
-- The Pravega watermark support is synchronized under reader group level, this is different from Flink assumption which can be split level. So we cannot take the Pravega watermark support with this new API.
-
 ## Concept mapping
 
 ### `Source`
