@@ -14,6 +14,7 @@ public class PravegaSplit implements SourceSplit, Serializable {
     private final long beginOffset;
     private final long endOffset;
 }
+```
 
 #### `SplitEnumerator`
 The `SplitEnumerator` is a single instance on Flink jobmanager. It is the "brain" of the source. It helps to discover and assign the splits.
@@ -80,5 +81,7 @@ EventRead readNextEvent()
 
 ```
 #### Watermark / timestamps
+
 Option 1: Pravega does not provide watermark info to Flink. Users use Flink API to determine and handle watermarks.
+
 Option 2: Use Pravega watermarks. This now uses Reader Groups and Stream Cuts and may not fit well with FLIP-27, might need refactoring.
