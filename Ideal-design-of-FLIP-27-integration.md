@@ -7,15 +7,13 @@ public class FlinkPravegaSource<T> implements Source<T, PravegaSplit, Checkpoint
 ```
 
 #### `Split`
-A `Split` represents a Pravega segment with begin, end and current read offset.
+A `Split` represents a Pravega segment with begin and end read offset.
 ```
 public class PravegaSplit implements SourceSplit, Serializable {
     private final long segmentId;
     private final long beginOffset;
     private final long endOffset;
-    private final long currentOffset;
 }
-```
 
 #### `SplitEnumerator`
 The `SplitEnumerator` is a single instance on Flink jobmanager. It is the "brain" of the source. It helps to discover and assign the splits.
@@ -29,12 +27,12 @@ The Enumerator Checkpoint is the checkpoint storing all pending (unassigned or u
 `snapshotState()` method will record the enumerator state which is all the unassigned Splits.
 
 #### `SourceReader`
-The `SourceReader` has a default recommended Flink implementation `SingleThreadMultiplexSourceReaderBase` for multiplexed readers. It read splits with one thread using one `SplitReader`. With this recommended API, it allows us to just provide a `SplitReader` and `RecordEmitter` to implement this as a whole without considering complex sychronization with Flink internal threads. A base for {@link SourceReader}s that
+The `SourceReader` has a default recommended Flink implementation `SingleThreadMultiplexSourceReaderBase` for multiplexed readers. It read splits with one thread using one `SplitReader`. With this recommended API, it allows us to just provide a `SplitReader` and `RecordEmitter` to implement this as a whole without considering complex sychronization with Flink internal threads.
 ```
 public class PravegaSourceReader<T>
-        extends SingleThreadMultiplexSourceReaderBase<EventRead<T>, T, PravegaSplit, PravegaSplit> {}
+        extends SingleThreadMultiplexSourceReaderBase<EventRead<T>, T, PravegaSplit, PravegaSplitState> {}
 ```
-
+`PravegaSplitState` is a mutable type of the Pravega split, it will update the latest read offset per event. It will have an additional `currentOffset` field to the `PravegaSplit`
 
 ##### `SplitReader`
 The `SplitReader` is actually an instance of a `ManualEventStreamReader`. It has a `fetch()` interface to read one or more `EventRead<T>` from an `ManualEventStreamReader`. 
@@ -42,7 +40,7 @@ The `SplitReader` is actually an instance of a `ManualEventStreamReader`. It has
 public class PravegaSplitReader<T> implements SplitReader<EventRead<T>, PravegaSplit> {}
 ```
 
-`RecordEmitter` is actually a function to turn `EventRead<T>` into `T`. We should offer a default implementation for just get the event and update the offset in `PravegaSplit`[2].
+`RecordEmitter` is actually a function to turn `EventRead<T>` into `T`. We should offer a default implementation for just get the event and update the offset in `PravegaSplitState`[2].
 
 
 [1] A split reader may receive multiple Splits. During the segment split and merge, the progress among all the split readers will mismatch how to handle idle segments, out-of-balance segments?
