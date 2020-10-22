@@ -48,17 +48,9 @@ Since Pravega 0.9.0 cycle with Flink 1.11 support, the connector bumps up the ve
 ```
 
 **Branching**
-The master branch will track the latest Flink version, and `r1.x` will track the changes for a Flin major version. Targeting a certain version of release, The 3 branches are named as `master`, `r0.a-flink1.x`, `r0.a-flink1.y`. `master` is always targeting the latest Flink version and the upcoming Pravega connector release version. The other two are named after the release version and Flink version, `0.a` stands for the release version and `1.x` stands for the Flink Major-Minor version.
+
+The master branch will track the latest Flink version, and `r1.x` will track the changes for an older Flink major version.
 
 # Pull requests
 
-By default, all pull requests should be targeted to `master` branch. After a pull request is approved and merged, Code owners will cherry-pick the merged changes into the other two branches.
-
-If the changes only influence some specific Flink versions, please write it down in the details of the pull request in order to let the code owners do the cherry-picking process as expected.
-
-# Release
-
-After a Pravega release, please follow the steps of [[How to release]]
-
-After a Flink release, an issue will be created to update the Flink version. This is not only a simple change of the version, new Flink APIs should also be adapted.
-
+By default, all pull requests should be targeted to `master` branch. If it is a change for a specific Flink version, we need to mention it in the PR discription and target the PR to the correct branch.
