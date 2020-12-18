@@ -34,23 +34,8 @@ The version is still the same with the Pravega client version, but the connector
 
 **Branching**
 
-In order to adapt the different API changes in different Flink version, the connector code is diverged into three branches. Targeting a certain version of release, The 3 branches are named as `master`, `r0.a-flink1.x`, `r0.a-flink1.y`. `master` is always targeting the latest Flink version and the upcoming Pravega connector release version. The other two are named after the release version and Flink version, `0.a` stands for the release version and `1.x` stands for the Flink Major-Minor version.
-
-## Version 1.10.0 ~ now
-
-Since Pravega 0.9.0 cycle with Flink 1.11 support, the connector bumps up the version to stick to the Flink version, and it will use the latest Pravega client version. The first two digit aligns with Flink major version, and the last digit is for the minor releases of the connector itself. Thanks to the backward compatibility for Pravega client to make this happen, we no longer need to maintain and release several branches at the same time.
-```json
-<dependency>
-    <groupId>io.pravega</groupId>
-    <artifactId>pravega-connectors-flink_2.12</artifactId>
-    <version>1.10.0</version>
-</dependency>
-```
-
-**Branching**
-
-The master branch will track the latest Flink version, and `r1.x` will track the changes for an older Flink major version.
+In order to adapt the different API changes in different Flink version, the connector code is diverged into three branches. Targeting a certain version of release, The 3 branches are named as `master`, `r0.a-flink1.x`, `r0.a-flink1.y`. `master` is always targeting the latest Flink version and the upcoming Pravega connector release version. The other two are named after the release version and Flink version, `0.a` stands for the release version and `1.x` stands for the Flink Major-Minor version. 
 
 # Pull requests
 
-By default, all pull requests should be targeted to `master` branch. If it is a change for a specific Flink version, we need to mention it in the PR discription and target the PR to the correct branch.
+By default, all pull requests should be targeted to `master` branch, and then carefully cherry-picked by the maintainer if needed. If it is a change for a specific Flink version, we need to mention it in the PR discription and target the PR to the correct branch.
