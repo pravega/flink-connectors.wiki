@@ -19,11 +19,9 @@ gpg --export-secret-key <Your key-id> ~/.gnupg/secring.gpg
 
 2. Sonatype username/password with access to the `io.pravega` group. See this [guide](http://central.sonatype.org/pages/ossrh-guide.html) for how to create an account.
 
-3. Days before the release starts, gather the information of the highlight features and important fixes in the release and prepare the release notes. See previous releases for an example of how to put together notes.
-
 # Perform the release
 
-## Preparing the branch
+## Preparing the branch and release notes
 
 First, please make any necessary changes to the branch you will be working on as part of releasing. There are two possible situations:
 
@@ -44,6 +42,8 @@ git push origin r0.3
 Finally raise an issue and corresponding pull request to update the master branch to the next major version, i.e. `0.4.0-SNAPSHOT`. Note that we are bumping up the middle digit because, in our example, we are releasing `0.3.0`. If we were releasing say `1.0.0`, then we would change `connectorVersion` to `1.1.0-SNAPSHOT`.
 
 Now the release branch is ready to go.
+
+Days before the release starts, please gather the information of the highlight features and important fixes in the release and prepare the release notes. See previous releases for an example of how to put together notes.
 
 ## Making a release candidate
 First identify the branch you'll be working on. It will be named `rX.Y`, e.g., `r0.2`. The steps are:
