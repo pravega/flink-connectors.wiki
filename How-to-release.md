@@ -14,7 +14,7 @@ gpg --list-secret-keys --keyid-format LONG
 # Locate the key id, which is of the form `Dg4D421F...`
 
 # Create the secring.gpg
-gpg --export-secret-key <Your key-id> ~/.gnupg/secring.gpg
+gpg --export-secret-key <Your key-id> > ~/.gnupg/secring.gpg
 ```
 
 2. Sonatype username/password with access to the `io.pravega` group. See this [guide](http://central.sonatype.org/pages/ossrh-guide.html) for how to create an account.
