@@ -6,4 +6,4 @@
 * [[Versioning strategy for Flink connector]]
 * [[Publishing Artifacts]]
 * [[Updating Pravega sub module]]
-* [[FLIP 27 integration (work in progress)]]
+* [[FLIP 27 integration]]
