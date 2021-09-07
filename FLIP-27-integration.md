@@ -55,4 +55,5 @@ public class PravegaSplitReader<T> implements SplitReader<EventRead<T>, PravegaS
 `handleSplitsChanges` is the method the reader gets the assigned split. That's when we know the split(subtask) ID, so we will create the `EventStreamReader` instance in this method rather than the constructor of the class.
 
 
+TODO:
 `RecordEmitter` is actually a function to turn `EventRead<T>` into `T`. We should offer a default implementation for just get the event, but we can also let user to DIY, especially when they want to index with the Pravega metadata. We have similar implementation in https://github.com/pravega/flink-connectors/issues/180
