@@ -1,32 +1,29 @@
 Building the connectors from the source is only necessary when we want to use or contribute to the latest (*unreleased*) version of the Pravega Flink connectors.
 
-The connector project is linked to a specific version of Pravega, based on a [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) pointing to a commit-id. By default the sub-module option is disabled and the build step will make use of the Pravega version defined in the `gradle.properties` file. You could override this option by enabling `usePravegaVersionSubModule` flag in `gradle.properties` to `true`.
-
 Checkout the source code repository by following below steps:
 
 ```
-git clone --recursive https://github.com/pravega/flink-connectors.git
+git clone https://github.com/pravega/flink-connectors.git
 ```
 
 After cloning the repository, the project can be built by running the below command in the project root directory `flink-connectors`.
 
 ```
-./gradlew clean build
+./gradlew clean build -Xtest
 ```
 
-To install the artifacts in the local maven repository cache `~/.m2/repository`, run the following command:
+To publish the artifacts in the local maven repository cache `~/.m2/repository`, run the following command:
 
 ```
-./gradlew clean install
+./gradlew clean publishToMavenLocal
 ```
 
 ### Customizing the Build
 
-#### Building against a custom Flink version
+#### Building against a custom Flink/Pravega version
 
-We can check and change the Flink version that Pravega builds against via the `flinkVersion` variable in the `gradle.properties` file.
-
-**Note**: Only Flink versions that are compatible with the latest connector code can be chosen.
+Please start from an existing branch that matches the major version for both projects, e.g. r0.10-flink1.12 for Pravega 0.10.x and Flink 1.12.x. 
+We can then check and change the Flink/Pravega version via the `flinkVersion`/`pravegaVersion` variable in the `gradle.properties` file.
 
 #### Building against another Scala version
 
@@ -35,8 +32,7 @@ This section is only relevant if you use [Scala](https://www.scala-lang.org/) in
 Parts of the Apache Flink use the language or depend on libraries written in Scala. Because Scala is **not** strictly compatible across versions, there exist different versions of Flink compiled for different Scala versions.
 If we use Scala code in the same application where we use the Apache Flink or the Flink connectors, we typically have to make sure we use a version of Flink that uses the same Scala version as our application.
 
-By default, the dependencies point to Flink for Scala **2.11**.
-To depend on released Flink artifacts for a different Scala version, you need to edit the `build.gradle` file and change all entries for the Flink dependencies to have a different Scala version suffix. For example, `flink-streaming-java_2.11` would be replaced by `flink-streaming-java_2.12` for Scala **2.12**.
+By default, the dependencies for the connector releases point to Scala **2.12**. We need to the Scala version via the `scalaVersion` variable in the `gradle.properties` file and build a custom connector. This will help to change all entries for the Flink dependencies in the connector to have a different Scala version suffix. For example, `flink-streaming-java_2.12` would be replaced by `flink-streaming-java_2.11` for Scala **2.11**.
 
 In order to build a new version of Flink for a different Scala version, please refer to the [Flink documentation](https://ci.apache.org/projects/flink/flink-docs-stable/start/building.html#scala-versions).
 
