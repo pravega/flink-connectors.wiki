@@ -102,7 +102,7 @@ Run the following commands to build the distribution artifacts
 
 ```
 git checkout r0.3
-./gradlew clean install
+./gradlew clean publishToMavenLocal
 ```
 
 The files resulting from the build will be under `~/.m2/repository/io/pravega/pravega-connectors-flink-<FLINK-VERSION>_2.12/<RELEASE-VERSION>`. For each one of the `.jar` files in that directory, generate checksums (currently `md5`, `sha1`, and `sha256`). It is easy to do it with a simple bash script along the lines of:
