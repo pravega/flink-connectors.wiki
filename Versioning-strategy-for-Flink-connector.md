@@ -7,7 +7,7 @@ This connector project need to support multiple Flink version with multiple Prav
 ## Version 0.1.0 ~ 0.5.1
 
 The version is the same with the Pravega client version, the artifact name contains the Scala version after the `_`, the project does not support multiple Flink version. It is compiled with the latest Flink version. 
-```json
+```xml
 <dependency>
     <groupId>io.pravega</groupId>
     <artifactId>pravega-connectors-flink_2.12</artifactId>
@@ -24,8 +24,10 @@ The version is still the same with the Pravega client version, but the connector
 | 0.6.0/0.6.1/0.6.2/0.7.0 | 1.9                  | 1.9, 1.8, 1.7            |
 | 0.7.1/0.8.0/0.8.1       | 1.10                 | 1.10, 1.9, 1.8           |
 | 0.9.0                   | 1.11                 | 1.11, 1.10, 1.9          |
+| 0.10.1                  | 1.13                 | 1.13, 1.12, 1.11         |
 
-```json
+
+```xml
 <dependency>
     <groupId>io.pravega</groupId>
     <artifactId>pravega-connectors-flink-1.10_2.12</artifactId>
