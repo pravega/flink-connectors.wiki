@@ -2,6 +2,9 @@
 Flink 1.11 introduced new Data Source API as part of [FLIP-27](https://cwiki.apache.org/confluence/display/FLINK/FLIP-27%3A+Refactor+Source+Interface).
 Here is the API introduction documents. https://ci.apache.org/projects/flink/flink-docs-release-1.11/dev/stream/sources.html
 
+## POC Code for reference
+https://github.com/crazyzhou/flink-connectors/tree/new-flip-27/src/main/java/io/pravega/connectors/flink/source
+
 ## Concept mapping
 
 ### `Source`
@@ -50,8 +53,8 @@ public class PravegaSplitReader<T> implements SplitReader<PravegaEvent, PravegaS
 `RecordEmitter` is actually a function to turn `PravegaEvent` into `T`. We will get the event and update the offset in `PravegaSplitState` to ensure the state persisted.
 
 
-### Current bottleneck
+## Current bottleneck
 
-Split reader implementation
+### Split reader implementation
 
 As Pravega client do not have such reader directly, we are now trying to use the batch reader API to read. We would initiate a number of `SegmentIterator`s to perform the read, but the current problem is that the batch client requires to have an end offset, but normally a streaming reader does not have one. 
